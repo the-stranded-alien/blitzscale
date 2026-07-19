@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/contact-form";
 import { GithubIcon, LinkedinIcon, XIcon } from "@/components/icons";
 
 const info = [
-  { icon: Mail, label: "hello@blitzscale.dev", href: "mailto:hello@blitzscale.dev" },
+  { icon: Mail, label: "contact@blitzscale.dev", href: "mailto:contact@blitzscale.dev" },
   { icon: MapPin, label: "Remote-first, worldwide", href: undefined },
 ];
 

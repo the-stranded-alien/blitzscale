@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 
-const CONTACT_EMAIL = "hello@blitzscale.dev";
+const CONTACT_EMAIL = "contact@blitzscale.dev";
 
 export function ContactForm() {
   const [values, setValues] = useState({

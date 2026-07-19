@@ -16,7 +16,7 @@ const columns = [
     title: "Connect",
     links: [
       { label: "Contact", href: "#contact" },
-      { label: "Email", href: "mailto:hello@blitzscale.dev" },
+      { label: "Email", href: "mailto:contact@blitzscale.dev" },
       { label: "X / Twitter", href: "https://x.com/blitzscaledev" },
       { label: "GitHub", href: "https://github.com/blitzscaledev" },
     ],
