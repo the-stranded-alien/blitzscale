@@ -8,6 +8,8 @@ import { Container } from "@/components/ui/container";
 
 const links = [
   { href: "#services", label: "Services" },
+  { href: "#specialities", label: "Specialities" },
+  { href: "#integrations", label: "Integrations" },
   { href: "#process", label: "Process" },
   { href: "#engagements", label: "Engagements" },
   { href: "#principles", label: "Approach" },

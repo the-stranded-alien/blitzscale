@@ -2,6 +2,8 @@ import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { TechMarquee } from "@/components/tech-marquee";
 import { Services } from "@/components/services";
+import { Specialities } from "@/components/specialities";
+import { Integrations } from "@/components/integrations";
 import { Process } from "@/components/process";
 import { Engagements } from "@/components/engagements";
 import { Principles } from "@/components/principles";
@@ -17,6 +19,8 @@ export default function Home() {
         <Hero />
         <TechMarquee />
         <Services />
+        <Specialities />
+        <Integrations />
         <Process />
         <Engagements />
         <Principles />
