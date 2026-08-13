@@ -2,6 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
+import Box from "@mui/material/Box";
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
 
 const CONTACT_EMAIL = "contact@blitzscale.dev";
 
@@ -31,75 +35,57 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <Box component="form" onSubmit={handleSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="name" className="text-sm font-medium text-foreground">
-            Name
-          </label>
-          <input
-            id="name"
-            required
-            value={values.name}
-            onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
-            className="mt-1.5 w-full rounded-lg border border-border bg-surface-2 px-4 py-2.5 text-sm text-foreground outline-none placeholder:text-muted/60 focus:border-accent/50"
-            placeholder="Ada Lovelace"
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className="text-sm font-medium text-foreground">
-            Email
-          </label>
-          <input
-            id="email"
-            type="email"
-            required
-            value={values.email}
-            onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
-            className="mt-1.5 w-full rounded-lg border border-border bg-surface-2 px-4 py-2.5 text-sm text-foreground outline-none placeholder:text-muted/60 focus:border-accent/50"
-            placeholder="ada@company.com"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="company" className="text-sm font-medium text-foreground">
-          Company
-        </label>
-        <input
-          id="company"
-          value={values.company}
-          onChange={(e) => setValues((v) => ({ ...v, company: e.target.value }))}
-          className="mt-1.5 w-full rounded-lg border border-border bg-surface-2 px-4 py-2.5 text-sm text-foreground outline-none placeholder:text-muted/60 focus:border-accent/50"
-          placeholder="Company or project name"
-        />
-      </div>
-
-      <div>
-        <label htmlFor="details" className="text-sm font-medium text-foreground">
-          Project details
-        </label>
-        <textarea
-          id="details"
+        <TextField
+          id="name"
+          label="Name"
           required
-          rows={4}
-          value={values.details}
-          onChange={(e) => setValues((v) => ({ ...v, details: e.target.value }))}
-          className="mt-1.5 w-full resize-none rounded-lg border border-border bg-surface-2 px-4 py-2.5 text-sm text-foreground outline-none placeholder:text-muted/60 focus:border-accent/50"
-          placeholder="What are you looking to build?"
+          fullWidth
+          value={values.name}
+          onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+          placeholder="Ada Lovelace"
+        />
+        <TextField
+          id="email"
+          type="email"
+          label="Email"
+          required
+          fullWidth
+          value={values.email}
+          onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
+          placeholder="ada@company.com"
         />
       </div>
 
-      <button
-        type="submit"
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 sm:w-auto"
-      >
+      <TextField
+        id="company"
+        label="Company"
+        fullWidth
+        value={values.company}
+        onChange={(e) => setValues((v) => ({ ...v, company: e.target.value }))}
+        placeholder="Company or project name"
+      />
+
+      <TextField
+        id="details"
+        label="Project details"
+        required
+        fullWidth
+        multiline
+        rows={4}
+        value={values.details}
+        onChange={(e) => setValues((v) => ({ ...v, details: e.target.value }))}
+        placeholder="What are you looking to build?"
+      />
+
+      <Button type="submit" variant="contained" color="primary" className="w-full sm:w-auto">
         Send message
-        <ArrowRight className="h-4 w-4" />
-      </button>
-      <p className="text-xs text-muted">
+        <ArrowRight className="ml-2 h-4 w-4" />
+      </Button>
+      <Typography variant="caption" color="text.secondary" component="p">
         Opens your email client, addressed to {CONTACT_EMAIL}.
-      </p>
-    </form>
+      </Typography>
+    </Box>
   );
 }

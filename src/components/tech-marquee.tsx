@@ -1,3 +1,5 @@
+import Chip from "@mui/material/Chip";
+
 const stack = [
   "React",
   "Next.js",
@@ -21,12 +23,7 @@ export function TechMarquee() {
       <div className="mask-fade-x overflow-hidden">
         <div className="flex w-max animate-marquee items-center gap-3">
           {items.map((item, i) => (
-            <span
-              key={`${item}-${i}`}
-              className="rounded-full border border-border bg-surface px-5 py-2 text-sm font-medium text-muted"
-            >
-              {item}
-            </span>
+            <Chip key={`${item}-${i}`} label={item} />
           ))}
         </div>
       </div>

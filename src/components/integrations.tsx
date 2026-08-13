@@ -16,9 +16,17 @@ import {
   Warehouse,
   type LucideIcon,
 } from "lucide-react";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
+import Chip from "@mui/material/Chip";
+import Typography from "@mui/material/Typography";
+import { alpha } from "@mui/material/styles";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/reveal";
+import { brand } from "@/theme";
 
 type Integration = {
   icon: LucideIcon;
@@ -174,27 +182,41 @@ export function Integrations() {
               delay={(i % 3) * 0.08}
               className="mb-5 break-inside-avoid"
             >
-              <div className="rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-white/20">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                  <integration.icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-5 text-lg font-semibold text-foreground">
-                  {integration.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {integration.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {integration.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <Card>
+                <CardContent sx={{ p: 3 }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      height: 44,
+                      width: 44,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: "12px",
+                      bgcolor: alpha(brand.indigo, 0.1),
+                      color: "primary.main",
+                    }}
+                  >
+                    <integration.icon className="h-5 w-5" />
+                  </Box>
+                  <Typography variant="h3" color="text.primary" className="mt-5">
+                    {integration.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" className="mt-2">
+                    {integration.description}
+                  </Typography>
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    useFlexGap
+                    className="mt-4"
+                    sx={{ flexWrap: "wrap" }}
+                  >
+                    {integration.tools.map((tool) => (
+                      <Chip key={tool} label={tool} size="small" />
+                    ))}
+                  </Stack>
+                </CardContent>
+              </Card>
             </Reveal>
           ))}
         </div>

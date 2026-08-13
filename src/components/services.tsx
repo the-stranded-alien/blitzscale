@@ -7,9 +7,15 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import { alpha } from "@mui/material/styles";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/reveal";
+import { brand } from "@/theme";
 
 type Service = {
   icon: LucideIcon;
@@ -69,17 +75,30 @@ export function Services() {
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
             <Reveal key={service.title} delay={(i % 3) * 0.08}>
-              <div className="group h-full rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-white/20">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                  <service.icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-5 text-lg font-semibold text-foreground">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {service.description}
-                </p>
-              </div>
+              <Card className="h-full">
+                <CardContent sx={{ p: 3 }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      height: 44,
+                      width: 44,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: "12px",
+                      bgcolor: alpha(brand.indigo, 0.1),
+                      color: "primary.main",
+                    }}
+                  >
+                    <service.icon className="h-5 w-5" />
+                  </Box>
+                  <Typography variant="h3" color="text.primary" className="mt-5">
+                    {service.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" className="mt-2">
+                    {service.description}
+                  </Typography>
+                </CardContent>
+              </Card>
             </Reveal>
           ))}
         </div>

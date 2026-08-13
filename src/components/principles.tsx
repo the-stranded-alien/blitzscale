@@ -1,7 +1,13 @@
 import { Eye, ShieldCheck, Timer, Users } from "lucide-react";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import { alpha } from "@mui/material/styles";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/reveal";
+import { brand } from "@/theme";
 
 const principles = [
   {
@@ -43,17 +49,30 @@ export function Principles() {
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((principle, i) => (
             <Reveal key={principle.title} delay={i * 0.08}>
-              <div className="h-full rounded-2xl border border-border bg-surface p-6">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-2/15 text-accent-2">
-                  <principle.icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-5 text-base font-semibold text-foreground">
-                  {principle.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {principle.description}
-                </p>
-              </div>
+              <Card className="h-full">
+                <CardContent sx={{ p: 3 }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      height: 44,
+                      width: 44,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: "12px",
+                      bgcolor: alpha(brand.pink, 0.15),
+                      color: "secondary.main",
+                    }}
+                  >
+                    <principle.icon className="h-5 w-5" />
+                  </Box>
+                  <Typography variant="h3" color="text.primary" className="mt-5">
+                    {principle.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" className="mt-2">
+                    {principle.description}
+                  </Typography>
+                </CardContent>
+              </Card>
             </Reveal>
           ))}
         </div>

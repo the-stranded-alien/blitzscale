@@ -1,26 +1,39 @@
 import { ArrowRight } from "lucide-react";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
+import { brand } from "@/theme";
 
 export function CtaBanner() {
   return (
     <section className="py-24 sm:py-32">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-surface px-8 py-16 text-center sm:px-16">
+          <Paper
+            className="relative overflow-hidden px-8 py-16 text-center sm:px-16"
+            sx={{ borderRadius: "24px", border: `1px solid ${brand.border}` }}
+          >
             <div
               aria-hidden
-              className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-[100px]"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[100px]"
+              style={{
+                background: `radial-gradient(circle, ${brand.indigo}33, ${brand.pink}22 70%, transparent)`,
+              }}
             />
             <div className="relative">
-              <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <Typography variant="h2" color="text.primary" className="text-balance">
                 Have a project in mind?
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-balance text-lg text-muted">
+              </Typography>
+              <Typography
+                variant="body1"
+                color="text.secondary"
+                className="mx-auto mt-4 max-w-xl text-balance sm:text-lg"
+              >
                 Let&apos;s build something fast. Tell us where you&apos;re
                 headed and we&apos;ll tell you how we can help you get there.
-              </p>
+              </Typography>
               <div className="mt-8 flex justify-center">
                 <ButtonLink href="#contact">
                   Start a project
@@ -28,7 +41,7 @@ export function CtaBanner() {
                 </ButtonLink>
               </div>
             </div>
-          </div>
+          </Paper>
         </Reveal>
       </Container>
     </section>

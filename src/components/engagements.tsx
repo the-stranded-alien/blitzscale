@@ -1,9 +1,18 @@
 import { Check } from "lucide-react";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Chip from "@mui/material/Chip";
+import Typography from "@mui/material/Typography";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import { alpha } from "@mui/material/styles";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
-import { cn } from "@/lib/utils";
+import { brand } from "@/theme";
 
 const models = [
   {
@@ -57,47 +66,58 @@ export function Engagements() {
         <div className="mt-16 grid gap-6 lg:grid-cols-3">
           {models.map((model, i) => (
             <Reveal key={model.name} delay={i * 0.08}>
-              <div
-                className={cn(
-                  "flex h-full flex-col rounded-2xl border p-8",
+              <Card
+                className="flex h-full flex-col"
+                sx={
                   model.featured
-                    ? "border-accent/40 bg-surface-2 shadow-[0_0_60px_-15px_rgba(215,255,61,0.25)]"
-                    : "border-border bg-surface",
-                )}
+                    ? {
+                        backgroundColor: brand.surface2,
+                        borderColor: alpha(brand.indigo, 0.4),
+                        boxShadow: `0 0 60px -15px ${alpha(brand.indigo, 0.35)}`,
+                      }
+                    : undefined
+                }
               >
-                {model.featured ? (
-                  <span className="mb-4 w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
-                    Most flexible
-                  </span>
-                ) : null}
-                <h3 className="text-xl font-semibold text-foreground">
-                  {model.name}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-accent">
-                  {model.tagline}
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-muted">
-                  {model.description}
-                </p>
-                <ul className="mt-6 flex-1 space-y-3">
-                  {model.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-2 text-sm text-foreground/90"
-                    >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <ButtonLink
-                  href="#contact"
-                  variant={model.featured ? "primary" : "secondary"}
-                  className="mt-8 w-full"
-                >
-                  Discuss this model
-                </ButtonLink>
-              </div>
+                <CardContent sx={{ p: 4, display: "flex", flex: 1, flexDirection: "column" }}>
+                  {model.featured ? (
+                    <Chip
+                      label="Most flexible"
+                      color="primary"
+                      size="small"
+                      className="mb-4 w-fit"
+                    />
+                  ) : null}
+                  <Typography variant="h3" color="text.primary" sx={{ fontSize: "1.25rem" }}>
+                    {model.name}
+                  </Typography>
+                  <Typography variant="body2" color="primary" sx={{ fontWeight: 600 }} className="mt-1">
+                    {model.tagline}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" className="mt-4">
+                    {model.description}
+                  </Typography>
+                  <List disablePadding sx={{ mt: 3, flex: 1 }}>
+                    {model.features.map((feature) => (
+                      <ListItem key={feature} disableGutters disablePadding sx={{ alignItems: "flex-start", py: 0.6 }}>
+                        <ListItemIcon sx={{ minWidth: 26, mt: "3px" }}>
+                          <Check className="h-4 w-4 shrink-0" />
+                        </ListItemIcon>
+                        <ListItemText
+                          primary={feature}
+                          slotProps={{ primary: { variant: "body2", color: "text.primary" } }}
+                        />
+                      </ListItem>
+                    ))}
+                  </List>
+                  <ButtonLink
+                    href="#contact"
+                    variant={model.featured ? "primary" : "secondary"}
+                    className="mt-8 w-full"
+                  >
+                    Discuss this model
+                  </ButtonLink>
+                </CardContent>
+              </Card>
             </Reveal>
           ))}
         </div>

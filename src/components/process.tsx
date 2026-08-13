@@ -1,3 +1,6 @@
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Typography from "@mui/material/Typography";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/reveal";
@@ -43,17 +46,23 @@ export function Process() {
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step, i) => (
             <Reveal key={step.number} delay={i * 0.08}>
-              <div className="relative h-full rounded-2xl border border-border bg-surface p-6">
-                <span className="font-mono text-sm text-accent">
-                  {step.number}
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {step.description}
-                </p>
-              </div>
+              <Card className="relative h-full">
+                <CardContent sx={{ p: 3 }}>
+                  <Typography
+                    variant="body2"
+                    color="primary"
+                    sx={{ fontFamily: "monospace" }}
+                  >
+                    {step.number}
+                  </Typography>
+                  <Typography variant="h3" color="text.primary" className="mt-4">
+                    {step.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" className="mt-2">
+                    {step.description}
+                  </Typography>
+                </CardContent>
+              </Card>
             </Reveal>
           ))}
         </div>

@@ -1,3 +1,4 @@
+import Typography from "@mui/material/Typography";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/reveal";
 
@@ -24,19 +25,29 @@ export function SectionHeading({
     >
       {eyebrow ? (
         <Reveal>
-          <span className="text-sm font-medium text-accent">{eyebrow}</span>
+          <Typography variant="body2" color="primary" sx={{ fontWeight: 600 }}>
+            {eyebrow}
+          </Typography>
         </Reveal>
       ) : null}
       <Reveal delay={0.05}>
-        <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+        <Typography
+          variant="h2"
+          color="text.primary"
+          className="mt-3 text-balance"
+        >
           {title}
-        </h2>
+        </Typography>
       </Reveal>
       {description ? (
         <Reveal delay={0.1}>
-          <p className="mt-4 text-balance text-lg leading-relaxed text-muted">
+          <Typography
+            variant="body1"
+            color="text.secondary"
+            className="mt-4 text-balance"
+          >
             {description}
-          </p>
+          </Typography>
         </Reveal>
       ) : null}
     </div>

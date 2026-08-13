@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
 import { Zap } from "lucide-react";
 import { Container } from "@/components/ui/container";
 
@@ -33,22 +35,33 @@ export function Footer() {
               href="#top"
               className="flex w-fit items-center gap-2 text-lg font-semibold tracking-tight text-foreground"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent text-accent-foreground">
+              <Box
+                sx={{
+                  display: "flex",
+                  height: 28,
+                  width: 28,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  borderRadius: "8px",
+                  bgcolor: "primary.main",
+                  color: "#fff",
+                }}
+              >
                 <Zap className="h-4 w-4" fill="currentColor" />
-              </span>
+              </Box>
               blitzscale
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+            <Typography variant="body2" color="text.secondary" className="mt-4 max-w-sm">
               A hands-on software consultancy for founders and product teams
               who need to move fast without breaking things.
-            </p>
+            </Typography>
           </div>
 
           {columns.map((column) => (
             <div key={column.title}>
-              <h3 className="text-sm font-semibold text-foreground">
+              <Typography variant="h4" color="text.primary">
                 {column.title}
-              </h3>
+              </Typography>
               <ul className="mt-4 space-y-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
@@ -65,9 +78,13 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-border pt-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Blitzscale. All rights reserved.</p>
-          <p>Built with Next.js, React & Tailwind CSS.</p>
+        <div className="mt-16 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <Typography variant="body2" color="text.secondary">
+            © {new Date().getFullYear()} Blitzscale. All rights reserved.
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Built with Next.js, React, Tailwind CSS & MUI.
+          </Typography>
         </div>
       </Container>
     </footer>

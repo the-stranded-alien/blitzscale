@@ -1,4 +1,8 @@
 import { Mail, MapPin } from "lucide-react";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Typography from "@mui/material/Typography";
+import IconButton from "@mui/material/IconButton";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/reveal";
@@ -28,51 +32,63 @@ export function Contact() {
 
         <div className="mt-16 grid gap-10 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-8">
-              <div>
-                <h3 className="text-lg font-semibold text-foreground">
-                  Direct contact
-                </h3>
-                <ul className="mt-6 space-y-4">
-                  {info.map((item) => (
-                    <li key={item.label} className="flex items-center gap-3 text-sm text-muted">
-                      <item.icon className="h-4 w-4 shrink-0 text-accent" />
-                      {item.href ? (
-                        <a href={item.href} className="hover:text-foreground">
-                          {item.label}
-                        </a>
-                      ) : (
-                        item.label
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-10">
-                <h3 className="text-sm font-semibold text-foreground">Follow along</h3>
-                <div className="mt-4 flex gap-3">
-                  {socials.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={social.label}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-white/25 hover:text-foreground"
-                    >
-                      <social.icon className="h-4 w-4" />
-                    </a>
-                  ))}
+            <Card className="flex h-full flex-col">
+              <CardContent sx={{ p: 4, display: "flex", flex: 1, flexDirection: "column", justifyContent: "space-between" }}>
+                <div>
+                  <Typography variant="h3" color="text.primary">
+                    Direct contact
+                  </Typography>
+                  <ul className="mt-6 space-y-4">
+                    {info.map((item) => (
+                      <li key={item.label} className="flex items-center gap-3 text-sm text-muted">
+                        <item.icon className="h-4 w-4 shrink-0 text-accent" />
+                        {item.href ? (
+                          <a href={item.href} className="hover:text-foreground">
+                            {item.label}
+                          </a>
+                        ) : (
+                          item.label
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            </div>
+
+                <div className="mt-10">
+                  <Typography variant="h4" color="text.primary">
+                    Follow along
+                  </Typography>
+                  <div className="mt-4 flex gap-3">
+                    {socials.map((social) => (
+                      <IconButton
+                        key={social.label}
+                        component="a"
+                        href={social.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={social.label}
+                        sx={{
+                          border: "1px solid",
+                          borderColor: "divider",
+                          color: "text.secondary",
+                          "&:hover": { borderColor: "rgba(244,244,245,0.25)", color: "text.primary" },
+                        }}
+                      >
+                        <social.icon className="h-4 w-4" />
+                      </IconButton>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-3">
-            <div className="rounded-2xl border border-border bg-surface p-8">
-              <ContactForm />
-            </div>
+            <Card>
+              <CardContent sx={{ p: 4 }}>
+                <ContactForm />
+              </CardContent>
+            </Card>
           </Reveal>
         </div>
       </Container>

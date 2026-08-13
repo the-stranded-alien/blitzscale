@@ -1,3 +1,6 @@
+import Typography from "@mui/material/Typography";
+import Chip from "@mui/material/Chip";
+import Stack from "@mui/material/Stack";
 import { ArrowRight, Zap } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -28,24 +31,34 @@ export function Hero() {
 
       <Container className="relative">
         <Reveal>
-          <div className="mx-auto flex w-fit items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-sm text-muted">
-            <Zap className="h-3.5 w-3.5 text-accent" fill="currentColor" />
-            Now booking Q4 2026 engagements
+          <div className="flex justify-center">
+            <Chip
+              icon={<Zap className="h-3.5 w-3.5 text-accent" fill="currentColor" />}
+              label="Now booking Q4 2026 engagements"
+            />
           </div>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <h1 className="mx-auto mt-8 max-w-3xl text-balance text-center text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
+          <Typography
+            variant="h1"
+            color="text.primary"
+            className="mx-auto mt-8 max-w-3xl text-balance text-center"
+          >
             Software engineering, at blitz speed.
-          </h1>
+          </Typography>
         </Reveal>
 
         <Reveal delay={0.14}>
-          <p className="mx-auto mt-6 max-w-xl text-balance text-center text-lg leading-relaxed text-muted">
+          <Typography
+            variant="body1"
+            color="text.secondary"
+            className="mx-auto mt-6 max-w-xl text-balance text-center leading-relaxed sm:text-lg"
+          >
             Blitzscale is a hands-on consultancy that partners with founders
             and product teams to design, build, and scale software — from
             first commit to production scale.
-          </p>
+          </Typography>
         </Reveal>
 
         <Reveal delay={0.2}>
@@ -61,16 +74,17 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.26}>
-          <div className="mx-auto mt-16 flex max-w-3xl flex-wrap items-center justify-center gap-3">
+          <Stack
+            direction="row"
+            spacing={1.25}
+            useFlexGap
+            className="mx-auto mt-16 max-w-3xl"
+            sx={{ flexWrap: "wrap", justifyContent: "center" }}
+          >
             {badges.map((badge) => (
-              <span
-                key={badge}
-                className="rounded-full border border-border bg-surface/60 px-4 py-1.5 text-sm text-muted"
-              >
-                {badge}
-              </span>
+              <Chip key={badge} label={badge} />
             ))}
-          </div>
+          </Stack>
         </Reveal>
       </Container>
     </section>

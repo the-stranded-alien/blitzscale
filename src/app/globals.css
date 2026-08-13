@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #08090b;
-  --surface: #111318;
-  --surface-2: #16181f;
-  --foreground: #f5f5f4;
-  --muted: #9a9ea8;
-  --border: #ffffff1a;
-  --accent: #d7ff3d;
-  --accent-foreground: #0a0b0d;
-  --accent-2: #8b7cff;
+  --background: #020617;
+  --surface: #0b1120;
+  --surface-2: #111a2e;
+  --foreground: #f4f4f5;
+  --muted: #94a3b8;
+  --border: #f4f4f514;
+  --accent: #6366f1;
+  --accent-foreground: #ffffff;
+  --accent-2: #ec4899;
+  --accent-3: #facc15;
 }
 
 @theme inline {
@@ -22,8 +23,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-2: var(--accent-2);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent-3: var(--accent-3);
+  --font-sans: var(--font-body);
   --animate-marquee: marquee 32s linear infinite;
 }
 
