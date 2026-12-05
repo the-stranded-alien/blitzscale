@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { Archivo, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { Providers } from "./providers";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const archivo = Archivo({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["700", "800", "900"],
 });
 
-const dmSans = DM_Sans({
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono-face",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 const siteUrl = "https://blitzscale.dev";
@@ -20,32 +26,33 @@ const siteUrl = "https://blitzscale.dev";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Blitzscale — Software Engineering Consultancy",
+    default: "Blitzscale — IT Consultancy for Founders & Product Teams",
     template: "%s — Blitzscale",
   },
   description:
-    "Blitzscale is a hands-on software consultancy that helps founders and product teams design, build, and scale software — from first commit to production scale.",
+    "Blitzscale is a new IT consultancy launching in 2027. Senior engineers who design, build, secure and run software, cloud and AI systems for founders and growing teams.",
   keywords: [
-    "software consultancy",
-    "product engineering",
+    "IT consultancy",
+    "software development",
+    "cloud infrastructure",
+    "AI automation",
+    "identity and security",
     "fractional CTO",
     "MVP development",
-    "AI engineering",
-    "startup engineering partner",
   ],
   openGraph: {
-    title: "Blitzscale — Software Engineering Consultancy",
+    title: "Blitzscale — IT Consultancy",
     description:
-      "Hands-on engineering partners for founders and product teams. Senior engineers only.",
+      "A new IT consultancy for founders and product teams. Senior engineers only. Booking Q1 2027.",
     url: siteUrl,
     siteName: "Blitzscale",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blitzscale — Software Engineering Consultancy",
+    title: "Blitzscale — IT Consultancy",
     description:
-      "Hands-on engineering partners for founders and product teams. Senior engineers only.",
+      "A new IT consultancy for founders and product teams. Senior engineers only. Booking Q1 2027.",
   },
 };
 
@@ -57,7 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${dmSans.variable} h-full antialiased dark`}
+      className={`${archivo.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background font-sans">
         <Providers>{children}</Providers>

@@ -18,15 +18,12 @@ import {
 } from "lucide-react";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import Chip from "@mui/material/Chip";
 import Typography from "@mui/material/Typography";
-import { alpha } from "@mui/material/styles";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/reveal";
-import { brand } from "@/theme";
+import { IconTile } from "@/components/ui/icon-tile";
+import { Tag } from "@/components/ui/tag";
 
 type Integration = {
   icon: LucideIcon;
@@ -170,51 +167,31 @@ export function Integrations() {
     <section id="integrations" className="py-24 sm:py-32">
       <Container>
         <SectionHeading
+          index="03"
           eyebrow="Integrations"
-          title="One data layer across your entire GTM stack."
-          description="We connect the systems revenue teams already run — so every signal lands on the same timeline, against the same account."
+          title="We connect the tools you already run."
+          description="CRM, marketing, sales, analytics and your data warehouse, wired together so every team works from the same numbers."
         />
 
-        <div className="mt-16 columns-1 gap-5 sm:columns-2 lg:columns-3">
+        <div className="mt-16 columns-1 gap-7 sm:columns-2 lg:columns-3">
           {integrations.map((integration, i) => (
-            <Reveal
-              key={integration.title}
-              delay={(i % 3) * 0.08}
-              className="mb-5 break-inside-avoid"
+            <Reveal key={integration.title} delay={(i % 3) * 0.08} variant="pop"
+              className="mb-7 break-inside-avoid"
             >
-              <Card>
+              <Card className="brutal-lift">
                 <CardContent sx={{ p: 3 }}>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      height: 44,
-                      width: 44,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      borderRadius: "12px",
-                      bgcolor: alpha(brand.indigo, 0.1),
-                      color: "primary.main",
-                    }}
-                  >
-                    <integration.icon className="h-5 w-5" />
-                  </Box>
-                  <Typography variant="h3" color="text.primary" className="mt-5">
+                  <IconTile icon={integration.icon} tone={i} />
+                  <Typography variant="h3" color="text.primary" className="mt-6">
                     {integration.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" className="mt-2">
                     {integration.description}
                   </Typography>
-                  <Stack
-                    direction="row"
-                    spacing={1}
-                    useFlexGap
-                    className="mt-4"
-                    sx={{ flexWrap: "wrap" }}
-                  >
+                  <div className="mt-5 flex flex-wrap gap-1.5">
                     {integration.tools.map((tool) => (
-                      <Chip key={tool} label={tool} size="small" />
+                      <Tag key={tool}>{tool}</Tag>
                     ))}
-                  </Stack>
+                  </div>
                 </CardContent>
               </Card>
             </Reveal>

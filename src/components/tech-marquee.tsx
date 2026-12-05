@@ -1,31 +1,48 @@
-import Chip from "@mui/material/Chip";
+"use client";
 
-const stack = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "Tailwind CSS",
-  "PostgreSQL",
-  "AWS",
-  "Vercel",
-  "Docker",
-  "Python",
-  "GraphQL",
-  "OpenAI",
+import { Fragment } from "react";
+import { Zap } from "lucide-react";
+import ScrollVelocity from "@/components/reactbits/ScrollVelocity";
+
+const rows = [
+  ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS", "PostgreSQL"],
+  ["AWS", "Vercel", "Docker", "Python", "GraphQL", "OpenAI"],
 ];
 
-const items = [...stack, ...stack];
+function Row({ items }: { items: string[] }) {
+  return (
+    <span className="inline-flex items-center gap-6">
+      {items.map((item) => (
+        <Fragment key={item}>
+          <span>{item}</span>
+          <Zap className="h-[0.6em] w-[0.6em] shrink-0 text-orange" fill="currentColor" />
+        </Fragment>
+      ))}
+    </span>
+  );
+}
 
+/** Tech stack ticker: React Bits ScrollVelocity, speeding up and skewing with scroll. */
 export function TechMarquee() {
   return (
-    <section className="border-y border-border bg-surface/40 py-8">
-      <div className="mask-fade-x overflow-hidden">
-        <div className="flex w-max animate-marquee items-center gap-3">
-          {items.map((item, i) => (
-            <Chip key={`${item}-${i}`} label={item} />
+    <section aria-label="Technologies we use" className="relative z-10 overflow-hidden py-8">
+      <div className="-mx-4 -rotate-[1.5deg] border-y-[3px] border-ink bg-ink py-5">
+        <ScrollVelocity
+          texts={rows.map((row) => (
+            <Row key={row[0]} items={row} />
           ))}
-        </div>
+          velocity={60}
+          numCopies={4}
+          gap={24}
+          skewWithVelocity={8}
+          outlineAlternate
+          fontSize="clamp(2rem, 5vw, 3.75rem)"
+          fontWeight={900}
+          color="var(--lime)"
+          className="font-display uppercase"
+          parallaxClassName="py-1.5"
+          scrollerClassName="!font-display !drop-shadow-none"
+        />
       </div>
     </section>
   );

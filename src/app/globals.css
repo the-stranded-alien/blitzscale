@@ -1,31 +1,49 @@
+@layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 
+/*
+ * Blitzscale — Brutal theme.
+ * Token tiers follow the design system's structure (bg-app → surface → surface-2,
+ * text-1 → text-3, accent + accent-ink, on-accent). Every text pair is checked
+ * against WCAG AA (4.5:1); see the ratios beside each token.
+ */
 :root {
-  --background: #020617;
-  --surface: #0b1120;
-  --surface-2: #111a2e;
-  --foreground: #f4f4f5;
-  --muted: #94a3b8;
-  --border: #f4f4f514;
-  --accent: #6366f1;
-  --accent-foreground: #ffffff;
-  --accent-2: #ec4899;
-  --accent-3: #facc15;
+  --bg-app: #f3ede2; /* cream paper */
+  --surface: #ffffff;
+  --surface-2: #e9e1d1;
+  --ink: #0b0b0b; /* borders, hard shadows, text-1 (16.9:1 on paper) */
+  --text-2: #2b2a27; /* 12.3:1 on paper */
+  --text-3: #57534b; /* 6.6:1 on paper, 7.7:1 on white */
+
+  --orange: #ff5b1f; /* primary fill — ink text on it (6.3:1) */
+  --orange-ink: #b33a00; /* orange as text on paper (5.1:1) */
+  --lime: #c6f432; /* secondary fill — ink text on it (15.4:1) */
+  --cobalt: #2e3bf5; /* tertiary fill — white text on it (6.9:1); as text 5.9:1 */
+  --on-cobalt: #ffffff;
+
+  --border-w: 3px;
+  --shadow-sm: 3px 3px 0 0 var(--ink);
+  --shadow: 6px 6px 0 0 var(--ink);
+  --shadow-lg: 10px 10px 0 0 var(--ink);
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--bg-app);
+  --color-paper: var(--bg-app);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent-2: var(--accent-2);
-  --color-accent-3: var(--accent-3);
+  --color-ink: var(--ink);
+  --color-foreground: var(--ink);
+  --color-ink-2: var(--text-2);
+  --color-muted: var(--text-3);
+  --color-orange: var(--orange);
+  --color-orange-ink: var(--orange-ink);
+  --color-lime: var(--lime);
+  --color-cobalt: var(--cobalt);
   --font-sans: var(--font-body);
-  --animate-marquee: marquee 32s linear infinite;
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-mono-face);
+  --animate-marquee: marquee 28s linear infinite;
 }
 
 @keyframes marquee {
@@ -38,38 +56,80 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg-app);
+  color: var(--ink);
 }
 
 @layer utilities {
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, var(--border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-    background-size: 64px 64px;
+  /* Dotted paper texture for hero and banner backgrounds. */
+  .bg-dots {
+    background-image: radial-gradient(var(--ink) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
   }
 
   .text-balance {
     text-wrap: balance;
   }
 
-  .mask-fade-x {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 10%,
-      black 90%,
-      transparent
-    );
+  /* The core brutal block: thick ink border + hard offset shadow. */
+  .brutal {
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  .brutal-sm {
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Lift on hover: the block moves up-left and its shadow grows. */
+  .brutal-lift {
+    transition:
+      transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .brutal-lift:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 0 var(--ink);
+  }
+
+  /* Highlighter-marker behind a word. */
+  .mark {
+    background: var(--lime);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-inline: 0.12em;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono-face);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

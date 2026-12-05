@@ -2,7 +2,6 @@ import { Mail, MapPin } from "lucide-react";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
-import IconButton from "@mui/material/IconButton";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/reveal";
@@ -22,28 +21,31 @@ const socials = [
 
 export function Contact() {
   return (
-    <section id="contact" className="py-24 sm:py-32">
+    <section id="contact" className="border-t-[3px] border-ink bg-surface-2 py-24 sm:py-32">
       <Container>
         <SectionHeading
+          index="07"
           eyebrow="Contact"
           title="Let's talk"
-          description="Tell us about your project — we typically reply within one business day."
+          description="Tell us about your project. We reply within one business day, and the first call is free."
         />
 
         <div className="mt-16 grid gap-10 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
-            <Card className="flex h-full flex-col">
+            <Card className="flex h-full flex-col" sx={{ backgroundColor: "var(--ink)", color: "var(--bg-app)" }}>
               <CardContent sx={{ p: 4, display: "flex", flex: 1, flexDirection: "column", justifyContent: "space-between" }}>
                 <div>
-                  <Typography variant="h3" color="text.primary">
+                  <Typography variant="h4" sx={{ color: "var(--lime)" }}>
                     Direct contact
                   </Typography>
-                  <ul className="mt-6 space-y-4">
+                  <ul className="mt-6 space-y-5">
                     {info.map((item) => (
-                      <li key={item.label} className="flex items-center gap-3 text-sm text-muted">
-                        <item.icon className="h-4 w-4 shrink-0 text-accent" />
+                      <li key={item.label} className="flex items-center gap-3 font-display text-lg font-extrabold sm:text-xl">
+                        <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-paper bg-orange text-ink">
+                          <item.icon className="h-4 w-4" strokeWidth={2.5} />
+                        </span>
                         {item.href ? (
-                          <a href={item.href} className="hover:text-foreground">
+                          <a href={item.href} className="break-all underline decoration-lime decoration-[3px] underline-offset-4 hover:bg-lime hover:text-ink">
                             {item.label}
                           </a>
                         ) : (
@@ -55,27 +57,21 @@ export function Contact() {
                 </div>
 
                 <div className="mt-10">
-                  <Typography variant="h4" color="text.primary">
+                  <Typography variant="h4" sx={{ color: "var(--lime)" }}>
                     Follow along
                   </Typography>
                   <div className="mt-4 flex gap-3">
                     {socials.map((social) => (
-                      <IconButton
+                      <a
                         key={social.label}
-                        component="a"
                         href={social.href}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={social.label}
-                        sx={{
-                          border: "1px solid",
-                          borderColor: "divider",
-                          color: "text.secondary",
-                          "&:hover": { borderColor: "rgba(244,244,245,0.25)", color: "text.primary" },
-                        }}
+                        className="flex h-11 w-11 items-center justify-center border-[3px] border-paper bg-ink text-paper shadow-[4px_4px_0_0_var(--lime)] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-lime hover:text-ink"
                       >
                         <social.icon className="h-4 w-4" />
-                      </IconButton>
+                      </a>
                     ))}
                   </div>
                 </div>

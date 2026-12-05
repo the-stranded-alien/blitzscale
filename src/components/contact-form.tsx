@@ -35,57 +35,85 @@ export function ContactForm() {
   }
 
   return (
-    <Box component="form" onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <Box component="form" onSubmit={handleSubmit} className="space-y-6">
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <FieldLabel htmlFor="name" required={true}>Name</FieldLabel>
+          <TextField
+            id="name"
+            required
+            fullWidth
+            value={values.name}
+            onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+            placeholder="Ada Lovelace"
+          />
+        </div>
+        <div>
+          <FieldLabel htmlFor="email" required={true}>Email</FieldLabel>
+          <TextField
+            id="email"
+            type="email"
+            required
+            fullWidth
+            value={values.email}
+            onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
+            placeholder="ada@company.com"
+          />
+        </div>
+      </div>
+
+      <div>
+        <FieldLabel htmlFor="company" required={false}>Company</FieldLabel>
         <TextField
-          id="name"
-          label="Name"
-          required
+          id="company"
           fullWidth
-          value={values.name}
-          onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
-          placeholder="Ada Lovelace"
-        />
-        <TextField
-          id="email"
-          type="email"
-          label="Email"
-          required
-          fullWidth
-          value={values.email}
-          onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
-          placeholder="ada@company.com"
+          value={values.company}
+          onChange={(e) => setValues((v) => ({ ...v, company: e.target.value }))}
+          placeholder="Company or project name"
         />
       </div>
 
-      <TextField
-        id="company"
-        label="Company"
-        fullWidth
-        value={values.company}
-        onChange={(e) => setValues((v) => ({ ...v, company: e.target.value }))}
-        placeholder="Company or project name"
-      />
-
-      <TextField
-        id="details"
-        label="Project details"
-        required
-        fullWidth
-        multiline
-        rows={4}
-        value={values.details}
-        onChange={(e) => setValues((v) => ({ ...v, details: e.target.value }))}
-        placeholder="What are you looking to build?"
-      />
+      <div>
+        <FieldLabel htmlFor="details" required={true}>Project details</FieldLabel>
+        <TextField
+          id="details"
+          required
+          fullWidth
+          multiline
+          rows={4}
+          value={values.details}
+          onChange={(e) => setValues((v) => ({ ...v, details: e.target.value }))}
+          placeholder="What are you looking to build?"
+        />
+      </div>
 
       <Button type="submit" variant="contained" color="primary" className="w-full sm:w-auto">
         Send message
-        <ArrowRight className="ml-2 h-4 w-4" />
+        <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
       </Button>
-      <Typography variant="caption" color="text.secondary" component="p">
+      <Typography variant="caption" color="text.secondary" component="p" sx={{ fontWeight: 600 }}>
         Opens your email client, addressed to {CONTACT_EMAIL}.
       </Typography>
     </Box>
+  );
+}
+
+function FieldLabel({
+  htmlFor,
+  required,
+  children,
+}: {
+  htmlFor: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <label
+      htmlFor={htmlFor}
+      className="mb-2 block font-mono text-xs font-bold uppercase tracking-wider text-ink"
+    >
+      {children}
+      {required ? <span className="text-orange-ink"> *</span> : null}
+    </label>
   );
 }

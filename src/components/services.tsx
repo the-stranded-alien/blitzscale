@@ -3,19 +3,17 @@ import {
   Code2,
   Compass,
   RefreshCcw,
-  Rocket,
+  ShieldCheck,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { alpha } from "@mui/material/styles";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/reveal";
-import { brand } from "@/theme";
+import { IconTile } from "@/components/ui/icon-tile";
 
 type Service = {
   icon: LucideIcon;
@@ -26,39 +24,39 @@ type Service = {
 const services: Service[] = [
   {
     icon: Code2,
-    title: "Product Engineering",
+    title: "Software Development",
     description:
-      "Full-stack web and mobile applications built on modern, maintainable architecture — from zero to one or beyond.",
+      "Web apps, mobile apps, APIs and internal platforms, built on modern, maintainable architecture you can hand to any good team later.",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud & Infrastructure",
+    description:
+      "AWS and GCP set up properly: infrastructure as code, CI/CD, monitoring and cost control, ready for real traffic.",
   },
   {
     icon: Sparkles,
     title: "AI & Automation",
     description:
-      "LLM-powered features, intelligent agents, and workflow automation that make your product — and your team — faster.",
+      "LLM features, agents and workflow automation that take repetitive work off your team, with guardrails and evaluation built in.",
   },
   {
-    icon: Cloud,
-    title: "Cloud & Platform",
+    icon: ShieldCheck,
+    title: "Identity & Security",
     description:
-      "Scalable infrastructure, CI/CD, and DevOps practices on AWS, GCP, or Vercel — built to handle real growth.",
+      "SSO, MFA, access control and security reviews, so the basics are right before your first enterprise customer asks.",
   },
   {
     icon: Compass,
-    title: "Fractional CTO",
+    title: "IT Strategy & Fractional CTO",
     description:
-      "Hands-on technical leadership — architecture reviews, hiring support, and roadmap strategy without a full-time hire.",
-  },
-  {
-    icon: Rocket,
-    title: "MVP Sprints",
-    description:
-      "A focused 4–6 week sprint to turn your idea into a working, testable product ready for real users.",
+      "Senior technical leadership on demand: architecture, vendor choices, hiring and a roadmap your board can follow.",
   },
   {
     icon: RefreshCcw,
     title: "Modernization",
     description:
-      "Audit and rebuild legacy systems for performance, security, and long-term maintainability.",
+      "Audit, migrate and rebuild legacy systems for performance, security and long-term maintainability.",
   },
 ];
 
@@ -67,36 +65,28 @@ export function Services() {
     <section id="services" className="py-24 sm:py-32">
       <Container>
         <SectionHeading
+          index="01"
           eyebrow="Services"
-          title="Everything you need to ship, in one team."
-          description="Pick a single sprint or plug us in end-to-end — we scope engagements around your outcome, not our org chart."
+          title="Your whole IT stack, one senior team."
+          description="Start with a single project or bring us in end to end. We scope every engagement around your outcome, not our headcount."
         />
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
-            <Reveal key={service.title} delay={(i % 3) * 0.08}>
-              <Card className="h-full">
-                <CardContent sx={{ p: 3 }}>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      height: 44,
-                      width: 44,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      borderRadius: "12px",
-                      bgcolor: alpha(brand.indigo, 0.1),
-                      color: "primary.main",
-                    }}
-                  >
-                    <service.icon className="h-5 w-5" />
-                  </Box>
-                  <Typography variant="h3" color="text.primary" className="mt-5">
+            <Reveal key={service.title} delay={(i % 3) * 0.08} variant="pop">
+              <Card className="brutal-lift h-full">
+                <CardContent sx={{ p: 3 }} className="group relative">
+                  <span className="absolute right-5 top-5 font-mono text-xs font-bold text-muted">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <IconTile icon={service.icon} tone={i} />
+                  <Typography variant="h3" color="text.primary" className="mt-6">
                     {service.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" className="mt-2">
                     {service.description}
                   </Typography>
+                  <span aria-hidden className="mt-6 block h-[3px] w-8 bg-ink transition-all duration-200 group-hover:w-20 group-hover:bg-orange" />
                 </CardContent>
               </Card>
             </Reveal>

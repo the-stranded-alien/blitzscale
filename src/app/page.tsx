@@ -10,10 +10,19 @@ import { Principles } from "@/components/principles";
 import { CtaBanner } from "@/components/cta-banner";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import ClickSpark from "@/components/reactbits/ClickSpark";
 
 export default function Home() {
   return (
-    <>
+    <ClickSpark
+      sparkColor={["#0b0b0b", "#ff5b1f", "#2e3bf5"]}
+      sparkSize={12}
+      sparkRadius={28}
+      sparkCount={10}
+      sparkWidth={3}
+      duration={450}
+      className="flex flex-1 flex-col"
+    >
       <Navbar />
       <main className="flex-1">
         <Hero />
@@ -28,6 +37,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </ClickSpark>
   );
 }

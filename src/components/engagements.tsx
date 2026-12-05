@@ -1,25 +1,20 @@
 import { Check } from "lucide-react";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-import Chip from "@mui/material/Chip";
 import Typography from "@mui/material/Typography";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
-import { alpha } from "@mui/material/styles";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
-import { brand } from "@/theme";
+import { cn } from "@/lib/utils";
+import { Wobble } from "@/components/anime/wobble";
 
 const models = [
   {
-    name: "Sprint",
-    tagline: "Best for validating an idea",
+    name: "Project",
+    tagline: "Best for a defined outcome",
     description:
-      "A fixed-scope, 2–6 week engagement to ship a defined outcome — an MVP, a feature, or a migration.",
+      "A fixed-scope engagement, usually 2–8 weeks, to ship one thing: an MVP, a migration, an integration or an audit.",
     features: [
       "Fixed scope & price",
       "Working software every week",
@@ -29,12 +24,12 @@ const models = [
   },
   {
     name: "Embedded Team",
-    tagline: "Best for scaling product teams",
+    tagline: "Best for growing product teams",
     description:
-      "A dedicated pod of engineers embedded in your team — your sprints, your tools, your standups.",
+      "Senior engineers who join your team: your sprints, your tools, your standups. Scale up or down as the roadmap changes.",
     features: [
-      "Senior engineers, ready in ~2 weeks",
-      "Scales up or down with your roadmap",
+      "Senior engineers only",
+      "Monthly, flexible commitment",
       "Direct Slack & GitHub access",
     ],
     featured: true,
@@ -43,7 +38,7 @@ const models = [
     name: "Advisory",
     tagline: "Best for non-technical founders",
     description:
-      "Fractional CTO support — architecture reviews, technical due diligence, and roadmap guidance on retainer.",
+      "Fractional CTO and IT advisory: architecture reviews, vendor and tool choices, hiring help and technical due diligence.",
     features: [
       "Monthly or hourly retainer",
       "Architecture & code review",
@@ -55,63 +50,67 @@ const models = [
 
 export function Engagements() {
   return (
-    <section id="engagements" className="py-24 sm:py-32">
+    <section id="engagements" className="border-t-[3px] border-ink py-24 sm:py-32">
       <Container>
         <SectionHeading
+          index="05"
           eyebrow="Engagements"
           title="Ways to work with us"
-          description="No bloated retainers by default — start with the model that fits, and change your mind later."
+          description="Start with the model that fits today and switch when your needs change. No long lock-in."
         />
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
+        <div className="mt-16 grid gap-8 lg:grid-cols-3 lg:items-stretch">
           {models.map((model, i) => (
-            <Reveal key={model.name} delay={i * 0.08}>
+            <Reveal key={model.name} delay={i * 0.08} variant="pop" className={cn(model.featured && "lg:-mt-4 lg:mb-4")}>
               <Card
-                className="flex h-full flex-col"
-                sx={
-                  model.featured
-                    ? {
-                        backgroundColor: brand.surface2,
-                        borderColor: alpha(brand.indigo, 0.4),
-                        boxShadow: `0 0 60px -15px ${alpha(brand.indigo, 0.35)}`,
-                      }
-                    : undefined
-                }
+                className="brutal-lift relative flex h-full flex-col"
+                sx={model.featured ? { backgroundColor: "var(--cobalt)", color: "#ffffff" } : undefined}
               >
-                <CardContent sx={{ p: 4, display: "flex", flex: 1, flexDirection: "column" }}>
-                  {model.featured ? (
-                    <Chip
-                      label="Most flexible"
-                      color="primary"
-                      size="small"
-                      className="mb-4 w-fit"
-                    />
-                  ) : null}
-                  <Typography variant="h3" color="text.primary" sx={{ fontSize: "1.25rem" }}>
+                {model.featured ? (
+                  <Wobble className="absolute -top-9 right-4 z-10" from={-3} to={4}>
+                    <span className="brutal-sm block bg-lime px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+                      Most flexible
+                    </span>
+                  </Wobble>
+                ) : null}
+                <div
+                  className={cn(
+                    "border-b-[3px] border-ink px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider",
+                    model.featured ? "bg-ink text-lime" : "bg-surface-2 text-ink",
+                  )}
+                >
+                  0{i + 1} / {model.tagline}
+                </div>
+                <CardContent sx={{ p: 3, display: "flex", flex: 1, flexDirection: "column" }}>
+                  <Typography variant="h3" sx={{ fontSize: "2rem", textTransform: "uppercase", color: "inherit" }}>
                     {model.name}
                   </Typography>
-                  <Typography variant="body2" color="primary" sx={{ fontWeight: 600 }} className="mt-1">
-                    {model.tagline}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" className="mt-4">
+                  <Typography
+                    variant="body2"
+                    className="mt-3"
+                    sx={{ color: model.featured ? "#ffffff" : "text.secondary" }}
+                  >
                     {model.description}
                   </Typography>
-                  <List disablePadding sx={{ mt: 3, flex: 1 }}>
+                  <ul className="mt-6 flex-1 space-y-3">
                     {model.features.map((feature) => (
-                      <ListItem key={feature} disableGutters disablePadding sx={{ alignItems: "flex-start", py: 0.6 }}>
-                        <ListItemIcon sx={{ minWidth: 26, mt: "3px" }}>
-                          <Check className="h-4 w-4 shrink-0" />
-                        </ListItemIcon>
-                        <ListItemText
-                          primary={feature}
-                          slotProps={{ primary: { variant: "body2", color: "text.primary" } }}
-                        />
-                      </ListItem>
+                      <li key={feature} className="flex items-start gap-3 text-[15px] font-medium">
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 border-ink text-ink",
+                            model.featured ? "bg-lime" : "bg-orange",
+                          )}
+                        >
+                          <Check className="h-3.5 w-3.5" strokeWidth={3.5} />
+                        </span>
+                        {feature}
+                      </li>
                     ))}
-                  </List>
+                  </ul>
                   <ButtonLink
                     href="#contact"
-                    variant={model.featured ? "primary" : "secondary"}
+                    variant={model.featured ? "lime" : "secondary"}
                     className="mt-8 w-full"
                   >
                     Discuss this model

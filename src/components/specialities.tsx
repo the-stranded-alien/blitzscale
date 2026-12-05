@@ -10,15 +10,12 @@ import {
 } from "lucide-react";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import Chip from "@mui/material/Chip";
 import Typography from "@mui/material/Typography";
-import { alpha } from "@mui/material/styles";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/reveal";
-import { brand } from "@/theme";
+import { IconTile } from "@/components/ui/icon-tile";
+import { Tag } from "@/components/ui/tag";
 
 type Speciality = {
   icon: LucideIcon;
@@ -91,50 +88,32 @@ const specialities: Speciality[] = [
 
 export function Specialities() {
   return (
-    <section id="specialities" className="py-24 sm:py-32">
+    <section id="specialities" className="border-y-[3px] border-ink bg-surface-2 py-24 sm:py-32">
       <Container>
         <SectionHeading
+          index="02"
           eyebrow="Specialities"
-          title="Deep expertise, wherever your stack takes us."
-          description="From agentic AI to the identity layer that secures it — here's where we spend most of our time."
+          title="Where we go deepest."
+          description="Our engineers bring years of hands-on experience in these areas. They are where we expect to spend most of our time in 2027."
         />
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {specialities.map((speciality, i) => (
-            <Reveal key={speciality.title} delay={(i % 3) * 0.08}>
-              <Card className="h-full">
+            <Reveal key={speciality.title} delay={(i % 3) * 0.08} variant="pop">
+              <Card className="brutal-lift h-full">
                 <CardContent sx={{ p: 3 }}>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      height: 44,
-                      width: 44,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      borderRadius: "12px",
-                      bgcolor: alpha(brand.indigo, 0.1),
-                      color: "primary.main",
-                    }}
-                  >
-                    <speciality.icon className="h-5 w-5" />
-                  </Box>
-                  <Typography variant="h3" color="text.primary" className="mt-5">
+                  <IconTile icon={speciality.icon} tone={i} />
+                  <Typography variant="h3" color="text.primary" className="mt-6">
                     {speciality.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" className="mt-2">
                     {speciality.description}
                   </Typography>
-                  <Stack
-                    direction="row"
-                    spacing={1}
-                    useFlexGap
-                    className="mt-4"
-                    sx={{ flexWrap: "wrap" }}
-                  >
+                  <div className="mt-5 flex flex-wrap gap-1.5">
                     {speciality.tags.map((tag) => (
-                      <Chip key={tag} label={tag} size="small" />
+                      <Tag key={tag}>{tag}</Tag>
                     ))}
-                  </Stack>
+                  </div>
                 </CardContent>
               </Card>
             </Reveal>

@@ -1,47 +1,34 @@
 import { ArrowRight } from "lucide-react";
-import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
-import { brand } from "@/theme";
 
 export function CtaBanner() {
   return (
     <section className="py-24 sm:py-32">
       <Container>
         <Reveal>
-          <Paper
-            className="relative overflow-hidden px-8 py-16 text-center sm:px-16"
-            sx={{ borderRadius: "24px", border: `1px solid ${brand.border}` }}
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[100px]"
-              style={{
-                background: `radial-gradient(circle, ${brand.indigo}33, ${brand.pink}22 70%, transparent)`,
-              }}
-            />
-            <div className="relative">
-              <Typography variant="h2" color="text.primary" className="text-balance">
-                Have a project in mind?
-              </Typography>
-              <Typography
-                variant="body1"
-                color="text.secondary"
-                className="mx-auto mt-4 max-w-xl text-balance sm:text-lg"
-              >
-                Let&apos;s build something fast. Tell us where you&apos;re
-                headed and we&apos;ll tell you how we can help you get there.
-              </Typography>
-              <div className="mt-8 flex justify-center">
-                <ButtonLink href="#contact">
-                  Start a project
-                  <ArrowRight className="h-4 w-4" />
+          <div className="brutal relative overflow-hidden bg-orange px-8 py-16 sm:px-16 sm:py-20" style={{ boxShadow: "var(--shadow-lg)" }}>
+            <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-20" />
+            <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+              <div>
+                <Typography variant="h2" color="text.primary" className="text-balance">
+                  Be one of our first clients.
+                </Typography>
+                <Typography variant="body1" className="mt-5 max-w-xl text-balance font-medium sm:text-lg" sx={{ color: "var(--ink)" }}>
+                  We&apos;re booking our first engagements for Q1 2027. Tell us
+                  what you need and we&apos;ll reply with a plan, not a sales pitch.
+                </Typography>
+              </div>
+              <div className="flex">
+                <ButtonLink href="#contact" variant="lime" className="!px-8 !py-4 !text-sm">
+                  Book a free call
+                  <ArrowRight className="h-5 w-5" strokeWidth={2.5} />
                 </ButtonLink>
               </div>
             </div>
-          </Paper>
+          </div>
         </Reveal>
       </Container>
     </section>
