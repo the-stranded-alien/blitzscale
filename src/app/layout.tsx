@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s — Blitzscale",
   },
   description:
-    "Blitzscale is a new IT consultancy launching in 2027. Senior engineers who design, build, secure and run software, cloud and AI systems for founders and growing teams.",
+    "Blitzscale is an IT consultancy for founders and growing teams. Senior engineers who design, build, secure and run software, cloud and AI systems. Booking Q1 2027.",
   keywords: [
     "IT consultancy",
     "software development",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Blitzscale — IT Consultancy",
     description:
-      "A new IT consultancy for founders and product teams. Senior engineers only. Booking Q1 2027.",
+      "An IT consultancy for founders and product teams. Senior engineers only. Booking Q1 2027.",
     url: siteUrl,
     siteName: "Blitzscale",
     type: "website",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Blitzscale — IT Consultancy",
     description:
-      "A new IT consultancy for founders and product teams. Senior engineers only. Booking Q1 2027.",
+      "An IT consultancy for founders and product teams. Senior engineers only. Booking Q1 2027.",
   },
 };
 

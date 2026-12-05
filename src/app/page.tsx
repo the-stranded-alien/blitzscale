@@ -11,6 +11,8 @@ import { CtaBanner } from "@/components/cta-banner";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import ClickSpark from "@/components/reactbits/ClickSpark";
+import { AnimatedBackground } from "@/components/anime/background";
+import { ScrollProgress } from "@/components/anime/scroll-progress";
 
 export default function Home() {
   return (
@@ -23,6 +25,8 @@ export default function Home() {
       duration={450}
       className="flex flex-1 flex-col"
     >
+      <AnimatedBackground />
+      <ScrollProgress />
       <Navbar />
       <main className="flex-1">
         <Hero />

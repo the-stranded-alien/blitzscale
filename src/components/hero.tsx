@@ -13,7 +13,6 @@ const badges = ["Senior engineers only", "Fixed-scope sprints", "Remote-first, g
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden border-b-[3px] border-ink pt-36 pb-20 sm:pt-44 sm:pb-28">
-      <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 opacity-[0.13]" />
 
       <Container className="relative">
         <div className="grid items-end gap-14 lg:grid-cols-12">
@@ -24,7 +23,7 @@ export function Hero() {
                   <span className="absolute inline-flex h-full w-full animate-ping bg-orange opacity-75" />
                   <span className="relative inline-flex h-2.5 w-2.5 bg-orange" />
                 </span>
-                New for 2027 · Booking Q1 engagements
+                Now booking Q1 2027 engagements
               </span>
             </Reveal>
 
@@ -32,7 +31,7 @@ export function Hero() {
 
             <Reveal delay={0.55}>
               <Typography variant="body1" color="text.secondary" className="mt-8 max-w-xl text-balance sm:text-lg">
-                Blitzscale is a new IT consultancy for founders and growing teams.
+                Blitzscale is an IT consultancy for founders and growing teams.
                 We design, build, secure and run your software, cloud and AI
                 systems, with{" "}
                 <span className="mark font-semibold text-ink">senior engineers on every engagement</span>.
@@ -73,11 +72,11 @@ export function Hero() {
                   </span>
                 </div>
                 <dl className="grid grid-cols-2">
-                  <Stat label="Founded" className="border-r-[3px] border-b-[3px]">
-                    <CountUp from={2000} to={2027} mode="roll" duration={1.6} delay={1} />
+                  <Stat label="Senior engineers" className="border-r-[3px] border-b-[3px]">
+                    <CountUp to={100} suffix="%" mode="roll" duration={1.4} delay={1} />
                   </Stat>
-                  <Stat label="Senior engineers" className="border-b-[3px]">
-                    <CountUp to={100} suffix="%" mode="roll" duration={1.4} delay={1.1} />
+                  <Stat label="Core practices" className="border-b-[3px]">
+                    <CountUp to={6} mode="roll" duration={1.2} delay={1.1} />
                   </Stat>
                   <Stat label="Working demos" className="border-r-[3px]">
                     Weekly
@@ -86,7 +85,7 @@ export function Hero() {
                 </dl>
                 <div className="flex items-center gap-2 border-t-[3px] border-ink bg-orange px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-wider">
                   <Zap className="h-3.5 w-3.5" fill="currentColor" />
-                  New consultancy. Senior team.
+                  Software · Cloud · AI · Security
                 </div>
               </div>
             </div>

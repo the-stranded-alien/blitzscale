@@ -2,6 +2,7 @@ import Link from "next/link";
 import Typography from "@mui/material/Typography";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/logo";
+import { Wordmark } from "@/components/anime/wordmark";
 
 const columns = [
   {
@@ -33,8 +34,8 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Logo />
             <Typography variant="body2" color="text.secondary" className="mt-5 max-w-sm">
-              A new IT consultancy for founders and product teams who need
-              to move fast without breaking things. Est. 2027.
+              An IT consultancy for founders and product teams who need to
+              move fast without breaking things.
             </Typography>
           </div>
 
@@ -60,10 +61,8 @@ export function Footer() {
         </div>
       </Container>
 
-      <div aria-hidden className="overflow-hidden border-t-[3px] border-ink bg-ink">
-        <p className="select-none whitespace-nowrap pt-[1.5vw] text-center font-display text-[13.5vw] font-black uppercase leading-[0.8] tracking-tighter text-orange">
-          blitzscale
-        </p>
+      <div className="overflow-hidden border-t-[3px] border-ink bg-ink">
+        <Wordmark />
       </div>
 
       <div className="border-t-[3px] border-ink bg-lime">

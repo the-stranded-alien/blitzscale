@@ -41,8 +41,8 @@ export function Principles() {
         <SectionHeading
           index="06"
           eyebrow="Approach"
-          title="New firm. Old-fashioned standards."
-          description="We are a new consultancy launching in 2027. Every early client gets our full attention, and these four promises."
+          title="What you can expect"
+          description="Four promises we make on every engagement, whatever its size."
         />
 
         <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">

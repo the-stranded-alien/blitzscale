@@ -98,6 +98,14 @@ body {
     box-shadow: 9px 9px 0 0 var(--ink);
   }
 
+  /* Icon tiles tilt and pop when their card is hovered. */
+  .icon-tile {
+    transition: transform 220ms cubic-bezier(0.34, 1.8, 0.64, 1);
+  }
+  .brutal-lift:hover .icon-tile {
+    transform: rotate(-10deg) scale(1.12);
+  }
+
   /* Highlighter-marker behind a word. */
   .mark {
     background: var(--lime);

@@ -94,7 +94,7 @@ export function Specialities() {
           index="02"
           eyebrow="Specialities"
           title="Where we go deepest."
-          description="Our engineers bring years of hands-on experience in these areas. They are where we expect to spend most of our time in 2027."
+          description="From agentic AI to the identity layer that secures it, this is where our engineers spend most of their time."
         />
 
         <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">

@@ -2,6 +2,7 @@ import Typography from "@mui/material/Typography";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/reveal";
 import { Scramble } from "@/components/anime/scramble";
+import { SplitTitle } from "@/components/anime/split-title";
 
 export function SectionHeading({
   eyebrow,
@@ -35,11 +36,7 @@ export function SectionHeading({
           </span>
         </Reveal>
       ) : null}
-      <Reveal delay={0.05}>
-        <Typography variant="h2" color="text.primary" className="mt-5 text-balance">
-          {title}
-        </Typography>
-      </Reveal>
+      <SplitTitle className="mt-5">{title}</SplitTitle>
       {description ? (
         <Reveal delay={0.1}>
           <Typography

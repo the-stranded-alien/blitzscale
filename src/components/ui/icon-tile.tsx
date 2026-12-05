@@ -16,7 +16,7 @@ export function IconTile({
   return (
     <div
       aria-hidden
-      className={cn("brutal-sm flex h-12 w-12 items-center justify-center", className)}
+      className={cn("brutal-sm icon-tile flex h-12 w-12 items-center justify-center", className)}
       style={{ backgroundColor: fill.bg, color: fill.fg }}
     >
       <Icon className="h-6 w-6" strokeWidth={2.25} />

@@ -5,8 +5,39 @@ import { Zap } from "lucide-react";
 import ScrollVelocity from "@/components/reactbits/ScrollVelocity";
 
 const rows = [
-  ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS", "PostgreSQL"],
-  ["AWS", "Vercel", "Docker", "Python", "GraphQL", "OpenAI"],
+  [
+    "AI Agents",
+    "LLM Applications",
+    "RAG Pipelines",
+    "MCP Servers",
+    "Agentic Workflows",
+    "Claude",
+    "OpenAI",
+    "Gemini",
+    "Vector Search",
+    "AI Evals & Guardrails",
+  ],
+  [
+    "Cloud Platforms",
+    "AWS",
+    "Google Cloud",
+    "Kubernetes",
+    "Infrastructure as Code",
+    "Serverless",
+    "Data Pipelines",
+    "Data Warehouses",
+    "Observability",
+  ],
+  [
+    "Identity & SSO",
+    "Zero-Trust Security",
+    "Workflow Automation",
+    "CI/CD",
+    "Internal Tools",
+    "CRM & GTM Systems",
+    "Product Analytics",
+    "Legacy Modernization",
+  ],
 ];
 
 function Row({ items }: { items: string[] }) {
@@ -31,12 +62,12 @@ export function TechMarquee() {
           texts={rows.map((row) => (
             <Row key={row[0]} items={row} />
           ))}
-          velocity={60}
+          velocity={55}
           numCopies={4}
           gap={24}
           skewWithVelocity={8}
           outlineAlternate
-          fontSize="clamp(2rem, 5vw, 3.75rem)"
+          fontSize="clamp(1.75rem, 4.2vw, 3.25rem)"
           fontWeight={900}
           color="var(--lime)"
           className="font-display uppercase"
